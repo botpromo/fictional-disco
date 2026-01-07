@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Hack Prediction Panel (Demo)</title>
+<style>
+body{
+  background:black;
+  color:#00ff00;
+  font-family:monospace;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+.box{
+  width:340px;
+  padding:20px;
+  border:1px solid #00ff00;
+  box-shadow:0 0 20px #00ff00;
+}
+input,button{
+  width:100%;
+  background:black;
+  color:#00ff00;
+  border:1px solid #00ff00;
+  padding:10px;
+  margin-top:10px;
+  font-family:monospace;
+}
+button{
+  cursor:pointer;
+}
+.hidden{display:none}
+.loading{
+  animation:blink 0.5s infinite;
+}
+@keyframes blink{
+  0%{opacity:1}
+  50%{opacity:0.3}
+  100%{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+
+<div id="uidBox">
+  <h3>ENTER YOUR UID</h3>
+  <input id="uid" placeholder="UID">
+  <button onclick="connect()">CONNECT</button>
+</div>
+
+<div id="connectBox" class="hidden">
+  <p class="loading">CONNECTING TO SERVER...</p>
+  <p>ACCESSING DATABASE...</p>
+  <p>INJECTING ALGORITHM...</p>
+</div>
+
+<div id="periodBox" class="hidden">
+  <h3>ENTER PERIOD NUMBER</h3>
+  <input id="period" placeholder="Period Number">
+  <button onclick="result()">CHECK RESULT</button>
+</div>
+
+<div id="resultBox" class="hidden"></div>
+
+</div>
+
+<script>
+const beep = () => {
+  let ctx = new AudioContext();
+  let osc = ctx.createOscillator();
+  osc.type="square";
+  osc.frequency.value=600;
+  osc.connect(ctx.destination);
+  osc.start();
+  setTimeout(()=>osc.stop(),100);
+}
+
+function connect(){
+  beep();
+  document.getElementById("uidBox").classList.add("hidden");
+  document.getElementById("connectBox").classList.remove("hidden");
+
+  setTimeout(()=>{
+    beep();
+    document.getElementById("connectBox").classList.add("hidden");
+    document.getElementById("periodBox").classList.remove("hidden");
+  },3000);
+}
+
+function result(){
+  beep();
+  let num = Math.floor(Math.random()*10);
+  let size = num>=5 ? "BIG" : "SMALL";
+  let color = (num==0 || num==5) ? "VIOLET" : (num%2==0?"GREEN":"RED");
+
+  document.getElementById("periodBox").classList.add("hidden");
+  document.getElementById("resultBox").classList.remove("hidden");
+  document.getElementById("resultBox").innerHTML = `
+    <h3>RESULT FOUND</h3>
+    NUMBER : ${num}<br>
+    SIZE : ${size}<br>
+    COLOUR : ${color}<br><br>
+    <span class="loading">SYSTEM SECURED</span>
+  `;
+}
+</script>
+
+</body>
+</html>
